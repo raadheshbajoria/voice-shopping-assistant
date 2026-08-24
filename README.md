@@ -2,7 +2,7 @@
 
 A voice-controlled shopping list manager with natural language processing, smart suggestions, multilingual support, and a minimalist mobile-first UI.
 
-**🌐 Live Demo:** [https://raadheshbajoria.github.io/voice-shopping-assistant/](https://raadheshbajoria.github.io/voice-shopping-assistant/)
+**🌐 Live Demo:** [https://voice-shopping-assistant-henna.vercel.app/](https://voice-shopping-assistant-henna.vercel.app/)
 
 ## 📝 Brief Approach Write-up
 For this Voice Command Shopping Assistant, I built a static SPA using React 18, TypeScript, and Vite. The core is powered by the browser-native Web Speech API (`SpeechRecognition` for input, `SpeechSynthesis` for audio feedback) coupled with a custom regex-based NLP engine.
