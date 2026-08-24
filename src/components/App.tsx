@@ -28,7 +28,7 @@ const AppContent: React.FC = () => {
   const [lastAction, setLastAction] = useState<{ intent: string; item: string; category?: string } | null>(null);
 
   const { items, history, addItem, removeItem, modifyItem, toggleCheck, clearList } = useShoppingList();
-  const { transcript, interimTranscript, isListening, isSupported, startListening, stopListening } = useSpeechRecognition(language);
+  const { transcript, interimTranscript, isListening, isSupported, startListening, stopListening, resetTranscript } = useSpeechRecognition(language);
   const { speak } = useSpeechSynthesis(language);
 
   // Initialize dark mode
@@ -128,8 +128,9 @@ const AppContent: React.FC = () => {
   useEffect(() => {
     if (transcript) {
       processCommand(transcript);
+      resetTranscript();
     }
-  }, [transcript, processCommand]);
+  }, [transcript, processCommand, resetTranscript]);
 
   const handleManualAdd = (name: string) => {
     const category = categorizeItem(name);
