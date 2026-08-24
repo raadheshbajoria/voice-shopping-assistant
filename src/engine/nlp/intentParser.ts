@@ -69,6 +69,18 @@ export function parseCommand(input: string, lang: SupportedLanguage): ParsedComm
       filters.organic = true;
       remainder = remainder.replace(/\borganic\b/i, '').trim();
     }
+    
+    // Extract brand using BRAND_KEYWORDS
+    const brandKeywords = ['brand', 'by', 'from', 'made by'];
+    for (const keyword of brandKeywords) {
+       const regex = new RegExp(`\\b${keyword}\\s+([a-zA-Z0-9]+)`, 'i');
+       const match = remainder.match(regex);
+       if (match) {
+         filters.brand = match[1];
+         remainder = remainder.replace(regex, '').trim();
+         break;
+       }
+    }
   }
 
   // Handle MODIFY X to Y
