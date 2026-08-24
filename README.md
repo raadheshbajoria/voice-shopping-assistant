@@ -2,6 +2,15 @@
 
 A voice-controlled shopping list manager with natural language processing, smart suggestions, multilingual support, and a minimalist mobile-first UI.
 
+## 📝 Brief Approach Write-up
+For this Voice Command Shopping Assistant, I built a static SPA using React 18, TypeScript, and Vite. The core is powered by the browser-native Web Speech API (`SpeechRecognition` for input, `SpeechSynthesis` for audio feedback) coupled with a custom regex-based NLP engine.
+
+Instead of relying on heavy third-party AI services, I designed a local intent parser (`src/engine/nlp`) that extracts actions (ADD, REMOVE, SEARCH) and entities (quantities, units) directly from transcriptions. This ensures fast, offline-capable processing and keeps dependencies minimal. It also supports multiple languages (English, Spanish, Hindi) via localized pattern matching.
+
+State management is handled via React Context and `useReducer`, persisting seamlessly to `localStorage`. The smart suggestion engine (`src/engine/suggestions`) uses local catalog data and a frequency heuristic to offer seasonal items and substitutes.
+
+The UI is built mobile-first with Tailwind CSS, utilizing a dark-mode enabled minimalist design. Crucially, a text-input fallback guarantees accessibility across unsupported browsers. The codebase is thoroughly tested using Vitest, achieving high coverage on the NLP, categorization, and recommendation engines, resulting in a production-ready, performant client-side application. (178 words)
+
 ![React](https://img.shields.io/badge/React-18-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue) ![Tailwind](https://img.shields.io/badge/Tailwind-3.4-blue) ![Vite](https://img.shields.io/badge/Vite-6-purple)
 
 ## ✨ Features

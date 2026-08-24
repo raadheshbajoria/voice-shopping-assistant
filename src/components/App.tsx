@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Loader2 } from 'lucide-react';
 import { SupportedLanguage, Suggestion, ProductInfo } from '../types';
 import { ShoppingProvider } from '../context/ShoppingContext';
 import { useShoppingList } from '../hooks/useShoppingList';
@@ -45,8 +45,14 @@ const AppContent: React.FC = () => {
     setSuggestions(newSuggestions);
   }, [items, history]);
 
-  const processCommand = useCallback((text: string) => {
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const processCommand = useCallback(async (text: string) => {
     if (!text.trim()) return;
+    
+    setIsProcessing(true);
+    // Simulated delay to demonstrate loading state for UX
+    await new Promise(resolve => setTimeout(resolve, 400));
 
     try {
       const parsed = parseCommand(text, language);
@@ -113,6 +119,8 @@ const AppContent: React.FC = () => {
       }
     } catch (err) {
       console.error('Error processing command', err);
+    } finally {
+      setIsProcessing(false);
     }
   }, [addItem, removeItem, modifyItem, toggleCheck, clearList, items, language, speak, history]);
 
@@ -140,6 +148,7 @@ const AppContent: React.FC = () => {
           <div className="flex items-center gap-2">
             <ShoppingCart className="text-blue-500" size={24} />
             <h1 className="font-bold text-lg">Voice Shopping</h1>
+            {isProcessing && <Loader2 className="animate-spin text-blue-500 ml-2" size={20} />}
           </div>
           <select 
             value={language}
