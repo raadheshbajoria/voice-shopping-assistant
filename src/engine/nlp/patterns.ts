@@ -57,12 +57,12 @@ export function getIntentPatterns(lang: SupportedLanguage): IntentPattern[] {
       ];
     case 'hi-IN':
       return [
-        { intent: 'ADD', patterns: [/^जोड़ो\s*/i, /^जोड़\s*/i, /^डालो\s*/i, /^मुझे\s+.*\s+चाहिए/i, /^लाओ\s*/i, /^खरीदो\s*/i, /^लेना\s*/i] },
-        { intent: 'REMOVE', patterns: [/^हटाओ\s*/i, /^निकालो\s*/i, /^मिटाओ\s*/i] },
-        { intent: 'SEARCH', patterns: [/^ढूंढो\s*/i, /^खोजो\s*/i, /^दिखाओ\s*/i] },
-        { intent: 'CLEAR', patterns: [/^सूची\s+साफ\s+करो/i, /^सब\s+हटाओ/i] },
-        { intent: 'CHECK', patterns: [/^हो\s+गया\s*/i] },
-        { intent: 'MODIFY', patterns: [/^बदलो\s*/i] } // Basic hi-IN modify fallback
+        { intent: 'ADD', patterns: [/^जोड़ो\s*/i, /जोड़ो\s*$/i, /^जोड़\s*/i, /जोड़\s*$/i, /^डालो\s*/i, /डालो\s*$/i, /^मुझे\s+.*\s+चाहिए/i, /^लाओ\s*/i, /लाओ\s*$/i, /^खरीदो\s*/i, /खरीदो\s*$/i, /^लेना\s*/i, /लेना\s*$/i] },
+        { intent: 'REMOVE', patterns: [/^हटाओ\s*/i, /हटाओ\s*$/i, /^निकालो\s*/i, /निकालो\s*$/i, /^मिटाओ\s*/i, /मिटाओ\s*$/i] },
+        { intent: 'SEARCH', patterns: [/^ढूंढो\s*/i, /ढूंढो\s*$/i, /^खोजो\s*/i, /खोजो\s*$/i, /^दिखाओ\s*/i, /दिखाओ\s*$/i] },
+        { intent: 'CLEAR', patterns: [/^सूची\s+साफ\s+करो/i, /सूची\s+साफ\s+करो$/i, /^सब\s+हटाओ/i, /सब\s+हटाओ$/i] },
+        { intent: 'CHECK', patterns: [/^हो\s+गया\s*/i, /हो\s+गया\s*$/i] },
+        { intent: 'MODIFY', patterns: [/^बदलो\s*/i, /बदलो\s*$/i] } 
       ];
     case 'en-US':
     default:
@@ -78,16 +78,43 @@ export function getIntentPatterns(lang: SupportedLanguage): IntentPattern[] {
 }
 
 export function getQuantityPatterns(lang: SupportedLanguage): QuantityPattern[] {
-  // English quantity patterns
-  return [
-    {
-      pattern: /^(\d+)\s+(bottles?|cans?|bags?|boxes?|packs?|pounds?|lbs?|gallons?|liters?|dozens?|cartons?|bunche?s?|loave?s|pieces?|rolls?)\s+(?:of\s+)?/i,
-      quantityGroup: 1,
-      unitGroup: 2
-    },
-    {
-      pattern: /^(\d+)\s+/i,
-      quantityGroup: 1
-    }
-  ];
+  switch (lang) {
+    case 'es-ES':
+      return [
+        {
+          pattern: /^(\d+)\s+(botellas?|latas?|bolsas?|cajas?|paquetes?|libras?|galones?|litros?|docenas?|cartones?|manojos?|piezas?|rollos?|kilos?|gramos?)\s+(?:de\s+)?/i,
+          quantityGroup: 1,
+          unitGroup: 2
+        },
+        {
+          pattern: /^(\d+)\s+/i,
+          quantityGroup: 1
+        }
+      ];
+    case 'hi-IN':
+      return [
+        {
+          pattern: /^(\d+)\s+(बोतल|डब्बे|पैकेट|किलो|ग्राम|लीटर|दर्जन)\s+(?:का|की|के\s+)?/i,
+          quantityGroup: 1,
+          unitGroup: 2
+        },
+        {
+          pattern: /^(\d+)\s+/i,
+          quantityGroup: 1
+        }
+      ];
+    case 'en-US':
+    default:
+      return [
+        {
+          pattern: /^(\d+)\s+(bottles?|cans?|bags?|boxes?|packs?|pounds?|lbs?|gallons?|liters?|dozens?|cartons?|bunche?s?|loave?s|pieces?|rolls?)\s+(?:of\s+)?/i,
+          quantityGroup: 1,
+          unitGroup: 2
+        },
+        {
+          pattern: /^(\d+)\s+/i,
+          quantityGroup: 1
+        }
+      ];
+  }
 }
